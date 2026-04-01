@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Coastal Dispatch</title>
+  <style>
+    :root {
+      --bg: #f5f1e8;
+      --paper: #fffdf8;
+      --ink: #1f2a1f;
+      --muted: #5d685d;
+      --accent: #2f6f4f;
+      --accent-dark: #1f4c36;
+      --border: #d8d2c5;
+      --gold: #b0893b;
+      --shadow: 0 12px 30px rgba(0,0,0,.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top, rgba(47,111,79,.08), transparent 35%),
+        linear-gradient(to bottom, #f7f4ec, #efe7d8);
+      line-height: 1.6;
+    }
+
+    .ticker {
+      background: #8b1e1e;
+      color: #fff;
+      padding: 10px 18px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .ticker span {
+      opacity: 0.9;
+      margin-right: 16px;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 18px 60px;
+    }
+
+    .masthead {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 28px 28px 18px;
+      margin-top: 18px;
+    }
+
+    .brand {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      border-bottom: 3px double var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 4rem);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .brand .date {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.95rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .tagline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .headline {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      line-height: 1.05;
+      margin: 0 0 12px;
+    }
+
+    .subhead {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+
+    .byline {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.95rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    .aside-card {
+      background: #f8f4ea;
+      border: 1px solid var(--border);
+      padding: 18px;
+    }
+
+    .aside-card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 10px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 999px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 28px;
+      margin-top: 28px;
+    }
+
+    .article {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 30px;
+    }
+
+    .article p {
+      margin-top: 0;
+      font-size: 1.08rem;
+    }
+
+    .rankings {
+      margin: 24px 0 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: trail;
+    }
+
+    .trail {
+      counter-increment: trail;
+      padding: 18px 0 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .trail:first-child {
+      border-top: 2px solid var(--ink);
+      padding-top: 20px;
+    }
+
+    .trail-title {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+    .trail-rank {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 1.55rem;
+      line-height: 1;
+      min-width: 56px;
+    }
+
+    .trail-name {
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+
+    .park {
+      font-size: 0.98rem;
+      color: var(--muted);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .trail p {
+      margin: 8px 0 0;
+      font-size: 1.03rem;
+    }
+
+    blockquote {
+      margin: 16px 0;
+      padding: 14px 18px;
+      border-left: 4px solid var(--accent);
+      background: #f5f8f2;
+      font-style: italic;
+      font-size: 1.08rem;
+    }
+
+    .callout {
+      margin: 16px 0;
+      padding: 16px 18px;
+      background: #f6efe0;
+      border: 1px solid #e5d6b2;
+    }
+
+    .callout strong {
+      color: var(--accent-dark);
+    }
+
+    .sidebar {
+      display: grid;
+      gap: 18px;
+      align-content: start;
+    }
+
+    .box {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .box h4 {
+      margin: 0 0 10px;
+      font-size: 1.06rem;
+    }
+
+    .box ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .box li {
+      margin: 8px 0;
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border);
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .tiny {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    @media (max-width: 860px) {
+      .hero,
+      .content {
+        grid-template-columns: 1fr;
+      }
+
+      .brand {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .article {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ticker">
+    <span>Breaking</span>
+    Annual overgrowth index shocks backpackers, botanists, and at least one park gift shop intern
+  </div>
+
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <h1>TrailWatch News</h1>
+        <div class="date">
+          Wednesday, April 1<br />
+          Special Field Report
+        </div>
+      </div>
+
+      <div class="tagline">
+        <div>Public Lands Desk</div>
+        <div>Trails & Access</div>
+        <div>Brush Conditions</div>
+      </div>
+
+      <section class="hero">
+        <div>
+          <h2 class="headline">America's 10 Most Overgrown Hiking Trails Have Been Ranked</h2>
+          <p class="subhead">
+            After weeks of alleged measuring, squinting, and pushing through shoulder-high vegetation,
+            our correspondents have compiled the year's most plausibly unruly trails across iconic parks.
+          </p>
+          <div class="byline">
+            By Cedar Finch, Senior Correspondent for Encroaching Foliage
+          </div>
+        </div>
+
+        <aside class="aside-card">
+          <h3>How the list was “calculated”</h3>
+          <p class="tiny">
+            Rankings were determined using an advanced blend of branch density, surprise spiderweb incidence,
+            sock dampness, visibility of original trail corridor, and how often hikers say
+            “this cannot possibly still be the trail.”
+          </p>
+        </aside>
+      </section>
+    </header>
+
+    <div class="content">
+      <main class="article">
+        <p>
+          The United States is home to some of the most spectacular hiking in the world, but not every footpath
+          is living its best trimmed-and-tidy life. Some trails remain delightfully narrow, gloriously brushy,
+          and just overgrown enough to make you wonder whether you are hiking, bushwhacking, or slowly being
+          reclaimed by the landscape.
+        </p>
+
+        <p>
+          Below is this year's entirely scientific ranking of the ten most overgrown hiking trails in America's
+          national park landscapes, from “pleasantly scruffy” to “vegetation-forward.”
+        </p>
+
+        <ol class="rankings">
+          <li class="trail">
+            <div class="trail-title">
+              <div class="trail-rank">#10</div>
+              <div>
+                <div class="trail-name">North Fork Trail</div>
+                <div class="park">Rocky Mountain National Park, Colorado</div>
+              </div>
+            </div>
+            <p>
+              A classic backcountry route where willow thickets, streamside growth, and long quiet stretches
+              can make the path feel more intimate than advertised. Beautiful, remote, and occasionally a little
+              too committed to the concept of “immersive.”
+            </p>
+            <blockquote>
+              “At one point we realized we were following a game trail instead of the actual trail, but honestly,
+              there was no visible difference.”
+              <br /><br />
+              — Backcountry permit holder
+            </blockquote>
+          </li>
+
+          <li class="trail">
+            <div class="trail-title">
+              <div class="trail-rank">#9</div>
+              <div>
+                <div class="trail-name">Hoh River Trail</div>
+                <div class="park">Olympic National Park, Washington</div>
+              </div>
+            </div>
+            <p>
+              Ferns, moss, dripping branches, and rainforest exuberance give this trail an unfair competitive
+              advantage. It is less “overgrown” than “photosynthetically enthusiastic,” but the green tunnel
+              effect earned it a place on the list.
+            </p>
+            <blockquote>
+  “You don’t walk through the forest here—the forest walks with you.”
+  <br /><br />
+  — Olympic ranger (field staff)
+</blockquote>
+          </li>
+
+          <li class="trail">
+            <div class="trail-title">
+              <div class="trail-rank">#8</div>
+              <div>
+                <div class="trail-name">Lost Mine Trail (after a very good monsoon)</div>
+                <div class="park">Big Bend National Park, Texas</div>
+              </div>
+            </div>
+            <p>
+              Usually crisp and scenic, but after a lush season the edges can puff up with grasses, shrubs,
+              and enough opportunistic growth to make boots wonder whether they should have stayed in the car.
+            </p>
+            <blockquote>
+  “We came prepared for desert hiking. We did not come prepared for… whatever this was.”
+  <br /><br />
+  — Visitor from New Mexico
+</blockquote>
+          </li>
+
+          <li class="trail">
+            <div class="trail-title">
+              <div class="trail-rank">#7</div>
+              <div>
+                <div class="trail-name">Grinnell Glacier Trail (lower brushy sections)</div>
+                <div class="park">Glacier National Park, Montana</div>
+              </div>
+            </div>
+            <p>
+              Famous for views and wildlife, this route also has stretches where the vegetation crowds in just
+              enough to make every passing hiker perform the universal “is that a branch or a bear?” scan.
+            </p>
+            <blockquote>
+  “Visibility drops just enough that every rustle feels meaningful.”
+  <br /><br />
+  — Glacier volunteer guide
+</blockquote>
+          </li>
+
+          <li class="trail">
+            <div class="trail-title">
+              <div class="trail-rank">#6</div>
+              <div>
+                <div class="trail-name">Superstition Trail</div>
+                <div class="park">Saguaro National Park, Arizona</div>
+              </div>
+            </div>
+            <p>
+              Desert overgrowth is a different genre altogether: catclaw, grass, and thorny side commentary.
+              Technically not lush, but somehow still capable of making your calves question your decisions.
+            </p>
+            <blockquote>
+  “It’s not dense, but it’s incredibly persuasive about where you shouldn’t step.”
+  <br /><br />
+  — Arizona trail crew member
+</blockquote>
+          </li>
+
+          <li class="trail">
+            <div class="trail-title">
+              <div class="trail-rank">#5</div>
+              <div>
+                <div class="trail-name">Indian Bar via Wonderland side corridors</div>
+                <div class="park">Mount Rainier National Park, Washington</div>
+              </div>
+            </div>
+            <p>
+              In peak bloom season, the line between trail and botanical parade route can become charmingly
+              blurry. Spectacular? Absolutely. Distinctly trimmed? Not the word testers used.
+            </p>
+            <blockquote>
+  “We kept stopping for photos, partly because it was beautiful and partly because we weren’t sure
+  where the trail went next.”
+  <br /><br />
+  — Visiting hiker
+</blockquote>
+          </li>
+
+          <li class="trail">
+            <div class="trail-title">
+              <div class="trail-rank">#4</div>
+              <div>
+                <div class="trail-name">Swamp Canyon Trail</div>
+                <div class="park">Theodore Roosevelt National Park, North Dakota</div>
+              </div>
+            </div>
+            <p>
+              Grassland trails can disappear with surprising confidence. Here, prairie growth sometimes rises
+              high enough to suggest the route was designed by bison and later accepted by humans.
+            </p>
+            <blockquote>
+  “There’s a moment where you realize you’re trusting the map more than your eyes.”
+  <br /><br />
+  — Park visitor
+</blockquote>
+          </li>
+
+          <li class="trail">
+            <div class="trail-title">
+              <div class="trail-rank">#3</div>
+              <div>
+                <div class="trail-name">Fire Lane Trail</div>
+                <div class="park">Point Reyes National Seashore, California</div>
+              </div>
+            </div>
+            <p>
+              The bronze medalist is a trail whose name continues to delight editors everywhere. “Fire Lane”
+              suggests a broad, practical, no-nonsense corridor. Instead, parts of it can feel like the plants
+              collectively decided that nomenclature is a human problem.
+            </p>
+
+            <blockquote>
+              “The whole thing is a mess. We try to clear it frequently but it grows back so quickly, it's
+              impractical. And the slugs!”
+              <br /><br />
+              — Anne Altman, Superintendent of Point Reyes
+            </blockquote>
+
+            <div class="callout">
+              <strong>Why is it even called Fire Lane?</strong><br />
+              Most trails with names like this trace back to old access routes, utility alignments, ranch roads,
+              or fire-control corridors. Which is what makes the current situation so funny: a “fire lane” is
+              supposed to sound wide, clear, and ready for a truck, yet this one now has the gentle energy of
+              a hallway designed by ferns, fog, and coastal indecision.
+            </div>
+
+            <blockquote>
+              “We were on a rush to get back to camp before dark. We saw the sign for Fire Lane. That's great, we thought! Oh how wrong we were. They really should change the name!”
+              <br /><br />
+              — Anonymous hiker
+            </blockquote>
+
+            <p>
+              Petitions have been reported to change the trail name to avoid misleading hikers. Some top contenders were: “Definitely Not a Fire Lane”, “The Narrowing”, and “Slug Transit Route”. 
+            </p>
+          </li>
+
+          <li class="trail">
+            <div class="trail-title">
+              <div class="trail-rank">#2</div>
+              <div>
+                <div class="trail-name">Muddy Mountain Trail</div>
+                <div class="park">Great Smoky Mountains National Park, Tennessee/North Carolina</div>
+              </div>
+            </div>
+            <p>
+              Deep in one of the most biologically rich landscapes in the country, this trail has all the
+              ingredients of a top contender: humidity, vigorous growth, and a forest that never met an edge
+              it couldn't soften with rhododendron.
+            </p>
+            <blockquote>
+  “You can feel the trail narrowing in real time as the season goes on.”
+  <br /><br />
+  — Seasonal maintenance worker
+</blockquote>
+          </li>
+
+          <li class="trail">
+            <div class="trail-title">
+              <div class="trail-rank">#1</div>
+              <div>
+                <div class="trail-name">Kallalau side jungle sections</div>
+                <div class="park">Haleakalā National Park, Hawai‘i</div>
+              </div>
+            </div>
+            <p>
+              Taking the top spot this year is a route whose wetter, more enclosed stretches feel less like
+              hiking and more like being politely escorted through a wall of living green. Vines lean in,
+              grasses confer, and every branch appears to have strong editorial opinions.
+            </p>
+            <blockquote>
+  “It’s less of a trail and more of an agreement between you and the jungle.”
+  <br /><br />
+  — Long-distance hiker
+</blockquote>
+          </li>
+        </ol>
+      </main>
+
+      <aside class="sidebar">
+        <section class="box">
+          <h4>Top symptoms of a truly overgrown trail</h4>
+          <ul>
+            <li>You emerge with leaves in places leaves should not be.</li>
+            <li>You thank a branch for “letting you through.”</li>
+            <li>Your trekking poles become diplomatic instruments.</li>
+            <li>You lose visual confirmation of your own knees.</li>
+          </ul>
+        </section>
+
+        <section class="box">
+          <h4>Regional trends</h4>
+          <ul>
+            <li>Rainforests remain unfairly competitive.</li>
+            <li>Prairie trails can vanish in plain sight.</li>
+            <li>Coastal routes benefit from fog-powered optimism.</li>
+            <li>Desert overgrowth is sparse, but personal.</li>
+          </ul>
+        </section>
+
+        <section class="box">
+          <h4>Editor's note</h4>
+          <p class="tiny">
+            We considered adding a “Most Aggressively Symbolic Spiderweb” category but lost confidence after
+            walking into too many nominees.
+          </p>
+        </section>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>
